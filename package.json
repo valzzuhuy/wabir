@@ -6,7 +6,7 @@
   "description": "Sistem Informasi Pencatatan Barang Masuk dan Barang Keluar Berbasis Web dengan Metode RAD pada Toko WABIR",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node ./node_modules/vite/bin/vite.js build",
     "preview": "vite preview"
   },
   "dependencies": {
