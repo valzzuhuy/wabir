@@ -18,13 +18,18 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ ok: false, message: 'Terjadi kesalahan pada server.' });
 });
 
-ensureDatabaseSeeded()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Server Toko WABIR berjalan pada http://localhost:${PORT}`);
+// Jalankan server standalone jika bukan di lingkungan Vercel Serverless
+if (!process.env.VERCEL) {
+  ensureDatabaseSeeded()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Server Toko WABIR berjalan pada http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('[WABIR DB Startup Error]:', err.message);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('[WABIR DB Startup Error]:', err.message);
-    process.exit(1);
-  });
+}
+
+export default app;
